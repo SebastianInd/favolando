@@ -41,6 +41,7 @@ const Upcoming: React.FC = () => {
   return (
     <div className="upcoming-page container">
       <h1 className="page-title">Prossimi Spettacoli</h1>
+      <p className="reservation-note">Non è necessario prenotare.</p>
       
       {loading ? (
         <div className="loading">Caricamento date...</div>

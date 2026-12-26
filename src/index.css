@@ -292,6 +292,13 @@ body {
 }
 
 /* Upcoming Table */
+.reservation-note {
+  margin: -1.5rem 0 2rem;
+  text-align: center;
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
 .events-table {
   width: 100%;
   border-collapse: collapse;
