@@ -18,6 +18,13 @@ To run the project locally, follow these steps:
 
 The application will be available at `http://localhost:5173` (or the port shown in your terminal).
 
+## Upcoming shows
+
+Edit `public/upcoming_shows.csv` to update the shows. Use Italian dates in the
+format `20 dicembre 2026`. Shows are displayed in grey from the day after their
+date; unrecognized or invalid dates remain in the normal style and produce a
+browser console warning.
+
 ---
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

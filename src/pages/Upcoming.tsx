@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Papa from 'papaparse';
+import { isPastShow, parseShowDate } from './showDate';
 
 interface ShowEvent {
   Date: string;
@@ -8,6 +9,7 @@ interface ShowEvent {
   Organizzazione: string;
   Time: string;
   TicketLink?: string;
+  parsedDate: Date | null;
 }
 
 const Upcoming: React.FC = () => {
@@ -19,7 +21,14 @@ const Upcoming: React.FC = () => {
       download: true,
       header: true,
       complete: (results) => {
-        setEvents(results.data as ShowEvent[]);
+        const rows = results.data as Omit<ShowEvent, 'parsedDate'>[];
+        setEvents(rows.map((event) => {
+          const parsedDate = event.Date ? parseShowDate(event.Date) : null;
+          if (event.Date && !parsedDate) {
+            console.warn('Unrecognized show date:', event.Date);
+          }
+          return { ...event, parsedDate };
+        }));
         setLoading(false);
       },
       error: (error) => {
@@ -52,7 +61,7 @@ const Upcoming: React.FC = () => {
               <tbody>
                 {events.map((event, index) => (
                   event.Date && ( // Filter out empty lines
-                    <tr key={index}>
+                    <tr key={index} className={isPastShow(event.parsedDate, new Date()) ? 'past-event' : undefined}>
                       <td data-label="Data">{event.Date}</td>
                       <td data-label="Città">{event.City}</td>
                       <td data-label="Luogo">{event.Venue}</td>
