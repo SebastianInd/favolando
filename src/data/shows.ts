@@ -74,7 +74,10 @@ export const shows: Show[] = [
     ],
     songUrl: `${import.meta.env.BASE_URL}songs/12_fidanzato_sessantanni.mp3`,
     songTitle: "Sessant'anni (di P.M. - FaVolando - Suno)",
-    songLyrics: lyricsFidanzato
+    songLyrics: lyricsFidanzato,
+    gallery: [
+      `${import.meta.env.BASE_URL}images/12_fidanzato/scena_1.jpeg`
+    ]
   },
   {
     id: "trapasso-con-fracasso",
